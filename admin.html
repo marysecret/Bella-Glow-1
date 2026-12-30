@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Glow - لوحة التحكم</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#080d19;color:#fff;font-family:Arial,sans-serif}
+.container{max-width:650px;margin:auto}
+h1{text-align:center;color:#d8b76b}
+.card{background:#151e30;padding:20px;border-radius:14px;margin:18px 0}
+label{display:block;margin:14px 0 7px;color:#e6d4a5}
+input,select,textarea{width:100%;padding:13px;border-radius:8px;border:1px solid #39445a;background:#0b1322;color:white;font-size:16px}
+textarea{min-height:85px;resize:vertical}
+button{padding:12px;border:0;border-radius:8px;background:#c9a75c;color:#111;font-weight:bold;cursor:pointer;margin-top:12px}
+button:hover{opacity:.85}
+.full{width:100%}
+.link{background:#0b1322;padding:14px;border:1px solid #39445a;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{flex:1}
+.delete{background:#a94444;color:white}
+.secondary{background:#35445d;color:white}
+small{color:#aeb8ca}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>BELLA GLOW</h1>
+<p style="text-align:center;color:#aaa">لوحة تحكم المسوقين</p>
+
+<div class="card">
+<h3>إعدادات TikTok Pixel</h3>
+<label>Pixel ID</label>
+<input id="pixel" value="DB36DDJC77UEE72THDU0">
+<button class="full" onclick="savePixel()">حفظ Pixel ID</button>
+</div>
+
+<div class="card">
+<h3>إنشاء رابط مسوق جديد</h3>
+
+<label>اسم المسوق</label>
+<input id="name" placeholder="اسم المسوق">
+
+<label>مفتاح الدولة</label>
+<select id="code">
+<option value="970">فلسطين +970</option>
+<option value="962">الأردن +962</option>
+<option value="966">السعودية +966</option>
+<option value="971">الإمارات +971</option>
+<option value="20">مصر +20</option>
+<option value="1">أمريكا +1</option>
+<option value="44">بريطانيا +44</option>
+</select>
+
+<label>رقم هاتف المسوق بدون مفتاح الدولة</label>
+<input id="phone" type="tel" placeholder="مثال: 599123456">
+
+<label>رسالة الترحيب على واتساب</label>
+<textarea id="message">مرحبا، اريد المزيد من الإستفسار حول المنتج ؟</textarea>
+
+<button class="full" onclick="createLink()">توليد رابط المسوق</button>
+</div>
+
+<div class="card">
+<h3>الروابط المحفوظة</h3>
+<div id="links"></div>
+</div>
+</div>
+
+<script>
+const defaultPixel = "DB36DDJC77UEE72THDU0";
+
+function getPixel(){
+ return localStorage.getItem("bella_pixel") || defaultPixel;
+}
+
+document.getElementById("pixel").value=getPixel();
+
+function savePixel(){
+ const p=document.getElementById("pixel").value.trim();
+ if(!p){alert("أدخل Pixel ID");return;}
+ localStorage.setItem("bella_pixel",p);
+ alert("تم حفظ Pixel ID");
+}
+
+function getLinks(){
+ try{return JSON.parse(localStorage.getItem("bella_marketers")||"[]")}
+ catch(e){return []}
+}
+
+function saveLinks(data){
+ localStorage.setItem("bella_marketers",JSON.stringify(data));
+}
+
+function createLink(){
+ const name=document.getElementById("name").value.trim();
+ const code=document.getElementById("code").value;
+ const phone=document.getElementById("phone").value.replace(/\D/g,"");
+ const message=document.getElementById("message").value.trim();
+
+ if(!name||!phone||!message){
+  alert("يرجى تعبئة جميع الحقول");
+  return;
+ }
+
+ const fullPhone=code+phone;
+ const url=new URL("index.html",location.href);
+ url.searchParams.set("phone",fullPhone);
+ url.searchParams.set("message",message);
+ url.searchParams.set("pixel",getPixel());
+
+ const data=getLinks();
+ data.push({
+  id:Date.now(),
+  name:name,
+  phone:fullPhone,
+  url:url.href
+ });
+
+ saveLinks(data);
+ renderLinks();
+
+ document.getElementById("name").value="";
+ document.getElementById("phone").value="";
+ alert("تم إنشاء رابط المسوق");
+}
+
+function copyLink(url){
+ navigator.clipboard.writeText(url)
+ .then(()=>alert("تم نسخ الرابط"))
+ .catch(()=>prompt("انسخ الرابط:",url));
+}
+
+function deleteLink(id){
+ if(!confirm("هل تريد حذف هذا الرابط؟"))return;
+ saveLinks(getLinks().filter(x=>x.id!==id));
+ renderLinks();
+}
+
+function renderLinks(){
+ const box=document.getElementById("links");
+ const data=getLinks();
+
+ if(!data.length){
+  box.innerHTML="<p style='color:#aaa'>لا توجد روابط محفوظة حتى الآن</p>";
+  return;
+ }
+
+ box.innerHTML="";
+ data.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="link";
+
+  const title=document.createElement("strong");
+  title.textContent=item.name;
+
+  const number=document.createElement("p");
+  number.textContent="واتساب: +"+item.phone;
+
+  const url=document.createElement("p");
+  url.textContent=item.url;
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const copy=document.createElement("button");
+  copy.textContent="نسخ الرابط";
+  copy.onclick=()=>copyLink(item.url);
+
+  const test=document.createElement("button");
+  test.textContent="تجربة";
+  test.className="secondary";
+  test.onclick=()=>window.open(item.url,"_blank");
+
+  const del=document.createElement("button");
+  del.textContent="حذف";
+  del.className="delete";
+  del.onclick=()=>deleteLink(item.id);
+
+  actions.append(copy,test,del);
+  div.append(title,number,url,actions);
+  box.appendChild(div);
+ });
+}
+
+renderLinks();
+</script>
+</body>
+</html>
