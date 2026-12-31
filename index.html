@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d18">
+  <meta name="theme-color" content="#000000">
 
   <title>Bella Glow | تواصل معنا</title>
 
@@ -60,12 +60,12 @@
 
   <style>
     :root {
-      --bg: #080d18;
-      --bg-light: #101827;
+      --bg: #000000;
+      --bg-light: #0a0a0a;
       --gold: #c8a96b;
       --gold-light: #e5d0a0;
       --text: #f7f3ea;
-      --muted: #a9a9a9;
+      --muted: #bdbdbd;
       --wa: #25D366;
     }
 
@@ -75,19 +75,14 @@
 
     html {
       min-height: 100%;
-      background: var(--bg);
+      background: #000000;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
       min-height: 100svh;
-      background: linear-gradient(
-        160deg,
-        #080d18 0%,
-        #101827 55%,
-        #080d18 100%
-      );
+      background: #000000;
       color: var(--text);
       font-family: Arial, Tahoma, sans-serif;
       text-align: center;
@@ -158,29 +153,44 @@
     }
 
     .whatsapp-center {
-      width: clamp(150px, 42vw, 175px);
-      height: clamp(150px, 42vw, 175px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      color: #fff;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .whatsapp-circle {
+      width: clamp(160px, 45vw, 185px);
+      height: clamp(160px, 45vw, 185px);
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
       background: var(--wa);
-      color: #fff;
-      text-decoration: none;
-      box-shadow: 0 0 0 12px rgba(37, 211, 102, 0.08);
-      -webkit-tap-highlight-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 0 0 12px rgba(37, 211, 102, 0.12), 0 0 45px rgba(37, 211, 102, 0.45);
     }
 
-    .whatsapp-center svg {
-      width: clamp(84px, 24vw, 98px);
-      height: clamp(84px, 24vw, 98px);
+    .whatsapp-circle svg {
+      width: clamp(95px, 27vw, 110px);
+      height: clamp(95px, 27vw, 110px);
       display: block;
     }
 
     .click-label {
-      margin-top: 26px;
-      color: var(--gold-light);
-      font-size: clamp(17px, 4.8vw, 20px);
+      display: block;
+      min-width: min(320px, 85vw);
+      padding: 18px 28px;
+      border-radius: 14px;
+      background: var(--wa);
+      color: #ffffff;
+      font-size: clamp(21px, 6vw, 26px);
+      font-weight: 800;
+      line-height: 1.4;
+      box-shadow: 0 0 35px rgba(37, 211, 102, 0.35);
     }
 
     .bottom-cta {
@@ -213,7 +223,7 @@
 
     .footer {
       margin-top: 28px;
-      color: #777d87;
+      color: #8a8a8a;
       font-size: 14px;
     }
 
@@ -238,14 +248,19 @@
         margin-bottom: 28px;
       }
 
-      .whatsapp-center {
-        width: 128px;
-        height: 128px;
+      .whatsapp-circle {
+        width: 132px;
+        height: 132px;
       }
 
-      .whatsapp-center svg {
-        width: 72px;
-        height: 72px;
+      .whatsapp-circle svg {
+        width: 78px;
+        height: 78px;
+      }
+
+      .click-label {
+        padding: 14px 22px;
+        font-size: 20px;
       }
     }
 
@@ -267,25 +282,3 @@
 
     <header class="brand">
       <h1 class="brand-name">Bella Glow</h1>
-      <div class="brand-line"></div>
-      <div class="brand-subtitle">ELEVATED EXPERIENCE</div>
-    </header>
-
-    <section class="content">
-
-      <h2 class="heading">
-        يسعدنا تواصلكم معنا
-      </h2>
-
-      <p class="description">
-        للاستفسار ومعرفة المزيد، تواصلوا معنا مباشرة عبر واتساب
-      </p>
-
-      <a
-        id="whatsappCenter"
-        class="whatsapp-center"
-        href="#"
-        aria-label="تواصل معنا عبر واتساب"
-      >
-        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-          <path d="M16.04 2.67A13.25 13.25 0 0 0 4.62 22.62L2.67 29.33l6.88-1.81a13.3 13.3 0 1 0 6.49-24.85Zm0 24.17a10.9 10.9 0 0 1-5.56-1.53l-.4-.24-4.09 1
