@@ -48,8 +48,8 @@ small{color:#aeb8ca}
 <option value="972">إسرائيل +972</option>
 </select>
 
-<label>رقم هاتف المسوق بدون مفتاح الدولة</label>
-<input id="phone" type="tel" placeholder="مثال: 599123456">
+<label>رقم هاتف المسوق</label>
+<input id="phone" type="tel" placeholder="مثال: 0595102346">
 
 <label>رسالة الترحيب على واتساب</label>
 <textarea id="message">مرحبا، اريد المزيد من الإستفسار حول المنتج ؟</textarea>
@@ -91,7 +91,11 @@ function saveLinks(data){
 function createLink(){
  const name=document.getElementById("name").value.trim();
  const code=document.getElementById("code").value;
- const phone=document.getElementById("phone").value.replace(/\D/g,"");
+
+ // إزالة الرموز والمسافات والصفر الأول
+ let phone=document.getElementById("phone").value.replace(/\D/g,"");
+ phone=phone.replace(/^0+/,"");
+
  const message=document.getElementById("message").value.trim();
 
  if(!name||!phone||!message){
@@ -99,7 +103,13 @@ function createLink(){
   return;
  }
 
+ if(phone.length < 8){
+  alert("رقم الهاتف قصير، تأكد من إدخاله بشكل صحيح");
+  return;
+ }
+
  const fullPhone=code+phone;
+
  const url=new URL("index.html",location.href);
  url.searchParams.set("phone",fullPhone);
  url.searchParams.set("message",message);
@@ -118,7 +128,8 @@ function createLink(){
 
  document.getElementById("name").value="";
  document.getElementById("phone").value="";
- alert("تم إنشاء رابط المسوق");
+
+ alert("تم إنشاء رابط المسوق بنجاح");
 }
 
 function copyLink(url){
