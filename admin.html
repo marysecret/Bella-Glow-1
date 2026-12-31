@@ -129,15 +129,20 @@ button:active{transform:scale(.98)}
  line-height:1.7;
 }
 
+/* شكل الرابط الجديد */
 .link-url{
- background:#05070b;
+ background:#000000;
  color:#55b8e8;
- padding:15px;
- border-radius:9px;
- font-size:14px;
+ padding:20px;
+ border-radius:14px;
+ font-size:24px;
+ line-height:1.5;
  direction:ltr;
- text-align:left;
+ text-align:right;
  overflow-wrap:anywhere;
+ word-break:break-word;
+ border:1px solid #080808;
+ margin-top:15px;
 }
 
 .actions{
@@ -159,14 +164,40 @@ button:active{transform:scale(.98)}
 }
 
 @media(max-width:480px){
+
  body{padding:12px 5px}
+
  .container{padding:20px 12px}
+
  h1{font-size:24px}
+
  .card{padding:15px}
- .phone-row select{width:135px;padding:15px 5px;font-size:14px}
- .phone-row input{font-size:15px;padding:15px 8px}
+
+ .phone-row select{
+  width:135px;
+  padding:15px 5px;
+  font-size:14px;
+ }
+
+ .phone-row input{
+  font-size:15px;
+  padding:15px 8px;
+ }
+
+ /* حجم الرابط على الهاتف */
+ .link-url{
+  font-size:18px;
+  padding:16px;
+  line-height:1.5;
+ }
+
  .actions{gap:6px}
- .actions button{padding:12px 5px;font-size:13px}
+
+ .actions button{
+  padding:12px 5px;
+  font-size:13px;
+ }
+
 }
 </style>
 </head>
@@ -275,17 +306,14 @@ function createLink(){
   return;
  }
 
- // إزالة علامة الاتصال الدولي
  if(phone.startsWith("00")){
   phone=phone.substring(2);
  }
 
- // إزالة مفتاح الدولة إذا كان موجوداً
  if(phone.startsWith(code)){
   phone=phone.substring(code.length);
  }
 
- // إزالة الصفر الأول
  phone=phone.replace(/^0+/,"");
 
  if(phone.length<8 || phone.length>10){
@@ -295,7 +323,6 @@ function createLink(){
 
  const fullPhone=code+phone;
 
- // إنشاء رابط الصفحة الرئيسية
  const url=new URL("index.html",location.href);
 
  url.searchParams.set("phone",fullPhone);
